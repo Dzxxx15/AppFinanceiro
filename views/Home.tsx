@@ -5,10 +5,10 @@ import api from '../componentes/Api';
 import Taxas from '../componentes/Taxas';
 
 export default function Home() {
-  const [dolar, setDolar] = useState('');
-  const [euro, setEuro] = useState('');
-  const [cdi, setCdi] = useState('');
-  const [selic, setSelic] = useState('');
+  const [dolar, setDolar] = useState<number>(0);
+  const [euro, setEuro] = useState<number>(0);
+  const [cdi, setCdi] = useState<number>(0);
+  const [selic, setSelic] = useState<number>(0);
 
   async function buscaDados() {
     try {
@@ -43,7 +43,7 @@ export default function Home() {
         style={styles.btn}
         onPress={() => navigation.navigate('Financiamento' as never)}
       >
-        <Text style={styles.textoBtn}>Financeiro</Text>
+        <Text style={styles.textoBtn}>Financiamento</Text>
       </TouchableOpacity>
 
       <TouchableOpacity

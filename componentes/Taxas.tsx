@@ -15,8 +15,8 @@ export default function Taxas({dolar, euro, cdi, selic} : propsTaxas){
 
     return(
         <View style={styles.principal}>
-                <Text style={styles.texto}>Dólar: R${dolar.toFixed(2)}</Text>
-                <Text style={styles.texto}>Euro: R${euro.toFixed(2)}</Text>
+                <Text style={styles.texto}>Dólar: R${dolar?.toFixed(2)}</Text>
+                <Text style={styles.texto}>Euro: R${euro?.toFixed(2)}</Text>
                 <Text style={styles.texto}>CDI: {cdi}%</Text>
                 <Text style={styles.texto}>Selic: {selic}%</Text>
         </View>

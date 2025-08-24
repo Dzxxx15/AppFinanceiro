@@ -4,6 +4,11 @@ export default function Investimento(){
     return(
         <View style={styles.bloco}>
               <Image source={require('../assets/logo.png')} style={styles.logo} />
+
+              <TouchableOpacity
+                style={styles.btn} >
+                <Text style={styles.textoBtn}>Calcular Investimento</Text>
+              </TouchableOpacity>
         </View>
     )
 }
