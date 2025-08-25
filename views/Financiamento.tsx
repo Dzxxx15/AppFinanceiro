@@ -2,8 +2,27 @@ import React, { useState } from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Image, TextInput} from 'react-native';
 
 export default function Financiamento(){
-     const [valor, setValor] = useState<string>('');
+    const [valor, setValor] = useState<string>('');
     const [prazo, setPrazo] = useState<string>('');
+    const [parcela, setParcela] = useState<number | null>(null);
+
+    const calcularFinanciamento = () => {
+    const taxaAno = 12; 
+    const v = parseFloat(valor);
+    const n = parseInt(prazo);
+
+    if (isNaN(v) || isNaN(n) || v <= 0 || n <= 0) {
+      setParcela(null);
+      alert('Preencha os campos corretamente');
+      return;
+    }
+
+    const i = Math.pow(1 + taxaAno / 100, 1 / 12) - 1;
+
+    const p = v * ((i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1));
+    setParcela(p);
+  };
+
   
   return(
         <View style={styles.bloco}>
@@ -27,9 +46,14 @@ export default function Financiamento(){
           />
             
           <TouchableOpacity
-            style={styles.btn} >
+            style={styles.btn} onPress={calcularFinanciamento} >
             <Text style={styles.textoBtn}>Calcular Financiamento</Text>
           </TouchableOpacity>
+
+          {parcela !== null && (
+          <Text style={styles.resultado}>
+            {parcela.toFixed(2)}</Text>
+          )}
             
         </View>
     )
@@ -80,6 +104,11 @@ const styles = StyleSheet.create({
     textAlign: 'left',   
     alignSelf: 'flex-start',
     marginLeft: 30
-    
-  }
+  },
+  resultado: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    marginTop: 10,
+    color: '#333',
+  },
 });
