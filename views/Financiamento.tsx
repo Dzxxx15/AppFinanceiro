@@ -8,6 +8,7 @@ export default function Financiamento(){
   return(
         <View style={styles.bloco}>
           <Image source={require('../assets/logo.png')} style={styles.logo} />
+          <Text style={styles.text}>Financiamento</Text>
 
           <Text style={styles.label}>Valor a ser financiado:</Text>
           <TextInput
